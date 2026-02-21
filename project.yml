@@ -1,0 +1,39 @@
+name: Ejecter
+options:
+  bundleIdPrefix: com.ejecter
+  deploymentTarget:
+    macOS: "14.0"
+  xcodeVersion: "16.0"
+  generateEmptyDirectories: true
+
+packages:
+  KeyboardShortcuts:
+    url: https://github.com/sindresorhus/KeyboardShortcuts
+    from: "2.0.0"
+  LaunchAtLogin:
+    url: https://github.com/sindresorhus/LaunchAtLogin-Modern
+    from: "1.0.0"
+
+targets:
+  Ejecter:
+    type: application
+    platform: macOS
+    sources:
+      - Ejecter
+    settings:
+      base:
+        INFOPLIST_FILE: Ejecter/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.ejecter.app
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.9"
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Automatic
+        MACOSX_DEPLOYMENT_TARGET: "14.0"
+    dependencies:
+      - package: KeyboardShortcuts
+      - package: LaunchAtLogin
+    info:
+      path: Ejecter/Info.plist
+      properties:
+        LSUIElement: true
